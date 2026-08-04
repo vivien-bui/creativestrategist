@@ -3,7 +3,6 @@
   max-width: var(--container-wide);
   margin: 0 auto;
   padding: var(--space-2xl) var(--space-xl) var(--space-4xl);
-  min-height: 78vh;
 }
 
 /* Keep content above the WebGL ambient backdrop (z-index 0). */
