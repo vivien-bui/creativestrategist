@@ -11,14 +11,39 @@ import AboutSection from './sections/AboutSection';
 import SkillsSection from './sections/SkillsSection';
 import ContactSection from './sections/ContactSection';
 import CaseStudyDetail from './sections/CaseStudyDetail';
-import { detailViewIds, getCaseStudy } from './data/caseStudies';
+import { caseStudies, detailViewIds, getCaseStudy } from './data/caseStudies';
 import useReducedMotion from './hooks/useReducedMotion';
 import useScrollReveal from './hooks/useScrollReveal';
 import './App.css';
+import './print.css';
 
 function initialView() {
   const hash = window.location.hash.slice(1);
   return detailViewIds.includes(hash) ? hash : 'home';
+}
+
+// PDF export mode (`?print=1`): every view — the home spreads plus all five
+// case studies — rendered into one continuous document, with the interactive
+// chrome dropped, so `scripts/export-pdf.mjs` can paginate the whole
+// portfolio in a single Chromium print pass. See src/print.css.
+const PRINT_MODE = new URLSearchParams(window.location.search).has('print');
+
+function PrintDocument() {
+  const noop = () => {};
+  const ordered = [...caseStudies].sort((a, b) => a.order - b.order);
+
+  return (
+    <div className="app-shell print-mode">
+      <Hero onNavigate={noop} />
+      <WorkSection onNavigate={noop} />
+      <AboutSection />
+      <SkillsSection />
+      {ordered.map((study) => (
+        <CaseStudyDetail key={study.id} study={study} onNavigate={noop} />
+      ))}
+      <ContactSection onNavigate={noop} />
+    </div>
+  );
 }
 
 // The nav is position: sticky, so scrolling a section's top edge flush with
@@ -30,11 +55,15 @@ function navOffset() {
   return nav ? nav.getBoundingClientRect().height + 24 : 0;
 }
 
+export default function App() {
+  return PRINT_MODE ? <PrintDocument /> : <SiteApp />;
+}
+
 // Client-side view routing: home vs one of the 5 case-study detail pages.
 // Not a router library — a single piece of state, wrapped in the View
 // Transitions API when available, mirroring the original DC's _go/_goHome.
 // See project/docs/06_DECISIONS.md #6.
-export default function App() {
+function SiteApp() {
   const [view, setView] = useState(initialView);
   const savedScroll = useRef(0);
   const reduced = useReducedMotion();

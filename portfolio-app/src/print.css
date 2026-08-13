@@ -1,0 +1,133 @@
+/* ============================================================
+   Print / PDF export stylesheet
+   ------------------------------------------------------------
+   Loaded only in print mode (`?print=1`, see App.jsx), which
+   renders every view — home sections plus all five case-study
+   detail pages — stacked into one continuous document for
+   `scripts/export-pdf.mjs` to paginate.
+
+   Rules are scoped to `.print-mode` rather than `@media print`
+   so the same layout can be screenshotted for review, and so a
+   reader hitting Ctrl+P on the live site is unaffected.
+   ============================================================ */
+
+@page {
+  size: A4;
+  /* Full-bleed: the case-study spreads carry their own dark/ink
+     backgrounds edge to edge, and a paper margin would band them
+     with cream. Sections supply their own generous inner padding. */
+  margin: 0;
+}
+
+/* Backgrounds and colour blocks are the design, not decoration —
+   keep them in the print rasteriser. */
+.print-mode,
+.print-mode *,
+.print-mode *::before,
+.print-mode *::after {
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+/* ============ SCREEN-ONLY CHROME ============
+   The nav, cursor note, spread indicator, grain and intro cover aren't
+   rendered at all in print mode (App.jsx). What's left are the pieces
+   living inside the sections themselves: navigation affordances that lead
+   nowhere on paper, and decorative layers that can't survive being frozen
+   into a single frame — the WebGL backdrop paints nothing in a print
+   snapshot, and the frost sits over the CryoGlow spread as a haze. */
+.print-mode .frost,
+.print-mode .ambient-backdrop,
+.print-mode .hero__cta,
+.print-mode .work__mobile-hint,
+.print-mode .detail__back,
+.print-mode .detail__next,
+.print-mode .contact__top-link {
+  display: none !important;
+}
+
+/* ============ MOTION ============
+   Everything is exported at rest: no reveal offsets, no paste-up
+   letter animation, no parallax transforms held mid-flight. */
+.print-mode *,
+.print-mode *::before,
+.print-mode *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+.print-mode [data-reveal],
+.print-mode .zine-letters__l {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Parallax writes inline transforms on these; clear them so nothing
+   sits a few pixels off its resting position in the export. */
+.print-mode .hero__word,
+.print-mode .hero__photo,
+.print-mode .detail__hero-img {
+  transform: none !important;
+}
+
+/* ============ PAGINATION ============ */
+
+/* Each top-level spread starts on a fresh page; the hero is page one. */
+.print-mode > section,
+.print-mode > header,
+.print-mode > footer {
+  break-before: page;
+}
+
+.print-mode > .hero {
+  break-before: auto;
+}
+
+/* Visual blocks that can't survive being sliced in half. Kept in sync with
+   ATOMIC_SELECTOR in scripts/export-pdf.mjs, which pre-empts these breaks so
+   the exporter's page arithmetic matches what Chromium actually prints.
+   Prose rows are deliberately absent — letting paragraphs flow across the
+   fold costs less than the half-page gaps that avoiding them would open. */
+.print-mode .work-featured,
+.print-mode .work-grid-card,
+.print-mode .detail__title-block,
+.print-mode .detail__hero-img,
+.print-mode .detail__duo-img,
+.print-mode .stat-band,
+.print-mode .award-callout,
+.print-mode .detail__press-card,
+.print-mode .about__portrait,
+.print-mode .contact__ledger,
+.print-mode img {
+  break-inside: avoid;
+}
+
+.print-mode p,
+.print-mode li {
+  orphans: 3;
+  widows: 3;
+}
+
+/* ============ LAYOUT ADJUSTMENTS ============ */
+
+/* Sticky/absolute positioning relative to a scrolling viewport has no
+   meaning in paged media — pin these back into normal flow. */
+.print-mode .nav {
+  position: static;
+}
+
+/* The hero's floating pills are absolutely positioned outside the photo
+   column and rely on hover for their notes; keep the labels, drop the
+   idle float so they sit exactly where they're placed. */
+.print-mode .floating-pill {
+  animation: none !important;
+}
+
+/* Mobile turns Selected Work into a horizontal snap-scroll track. On
+   paper there is no scrolling — unwrap it back to the stacked layout so
+   all five cards are actually visible. */
+.print-mode .work__scroller {
+  display: block;
+  overflow: visible;
+  scroll-snap-type: none;
+}
