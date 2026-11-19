@@ -102,4 +102,11 @@
     padding: var(--space-xs) var(--space-md);
     letter-spacing: 0.08em;
   }
+  .award-callout__rest {
+    display: block;
+  }
+}
+
+.award-callout__icon {
+  flex-shrink: 0;
 }

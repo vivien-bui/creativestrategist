@@ -44,6 +44,14 @@ export const caseStudies = [
         "SharkBeauty was entering a sceptical market. At-home beauty-tech devices promise clinical results, but the category aesthetic (blue LEDs, sterile packaging, lab-coat language) felt cold and uninviting. To break in, the device had to feel warm enough to *want*, desirable enough to move 300 units in week one across AU and NZ.",
       insight:
         "The barrier wasn't scepticism about the science, it was *desire*. Women expect the CryoGlow Mask to prove efficacy, but without sacrificing covetability. Our cold-tech mask needed to feel warm enough to be *wanted*.",
+      // Shortlist, not a win: StarDoodle instead of the trophy. Confetti is
+      // CryoGlow's own palette (LED violet, lavender, rose, icy blue, orchid),
+      // saturated because the pale cream/blush dot colours vanish on the light page.
+      award: {
+        text: 'AiMCO Awards 2026 shortlist, Best Beauty, Fashion & Style Campaign',
+        kind: 'shortlist',
+        confetti: ['#7b61ff', '#a48cff', '#e0708f', '#3fa0e0', '#c271dc'],
+      },
       stats: [
         { value: 21.5, suffix: 'M', decimals: 1, label: 'Total reach AU + NZ' },
         { value: 18.8, suffix: '×', decimals: 1, label: 'Creative ROI' },

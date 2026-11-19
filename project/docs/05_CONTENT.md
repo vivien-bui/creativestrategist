@@ -10,7 +10,7 @@ Any future case study should first get an entry added to `PORTFOLIO-DATA.md`'s t
 ## Content Structure Per Case Study
 Every detail page mirrors the original Doritos Coriander structure (see `03_COMPONENTS.md` "Row-label Pattern"):
 1. Title + meta facts
-2. Hero image (+ award ribbon, Twisties only)
+2. Hero image (+ award ribbon: Twisties TikTok Award win, CryoGlow AiMCO 2026 shortlist)
 3. Stats band — real campaign metrics for all five studies, supplied by the user (2026-07 `cases.js` attachment, mirrored into `PORTFOLIO-DATA.md`). Placed before The Insight like the original Doritos page; count-up + staggered reveal. Values live in `caseStudies.js` in the supplied `{value, prefix, suffix, decimals, label}` shape — never fabricated.
 4. The Insight (1-sentence tension/observation, italicized emphasis on the key phrase)
 5. The Idea (2 short paragraphs: what was done, why it worked)

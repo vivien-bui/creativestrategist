@@ -98,7 +98,7 @@ export default function CaseStudyDetail({ study, onNavigate }) {
           <ImagePlaceholder label={detail.heroLabel} radius={20} dark={theme !== 'light'} src={detail.heroSrc} imageStyle={detail.heroStyle} />
         </div>
 
-        {detail.award && <AwardCallout text={detail.award} />}
+        {detail.award && <AwardCallout award={detail.award} />}
 
         {detail.stats && <StatBand stats={detail.stats} />}
 
